@@ -14,7 +14,7 @@ Everything it uses has a free plan: GitHub hosts and runs it, dictionary website
 
 ## Good to know
 
-- Each person's progress is saved in the browser on their own phone, and can optionally be backed up to their own Google Drive (`You > Google account backup`).
+- Each person's progress is saved in the browser or app on their own phone. Clearing browser data removes it.
 - Users can add their own custom words under `You > My words`.
 - After the first visit the app also opens without internet.
 - App files: `index.html`, `manifest.webmanifest`, `sw.js`, `assets/` (icons), and `data/` (`words.json`, `extra.json`, `trending.json`).
