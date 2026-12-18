@@ -1,0 +1,4 @@
+# To remove a trending word: delete its entry from data/trending.json,
+# then write the word here on its own line so it never comes back.
+agency
+superfood

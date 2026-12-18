@@ -1,0 +1,488 @@
+[
+ {
+  "w": "slopaganda",
+  "pos": "noun",
+  "say": "slop-uh-GAN-duh",
+  "m": "low-quality propaganda made with AI and spread online",
+  "ex": [
+   "The fake war video was pure slopaganda.",
+   "Check the source before you share slopaganda by mistake."
+  ],
+  "how": "It is uncountable, so say \"a piece of slopaganda\", not \"a slopaganda\".",
+  "tip": "Slop (cheap, careless AI content) + propaganda (one-sided messages meant to influence people).",
+  "why": "Oxford chose it as its 2026 Word of the Year.",
+  "src": "https://www.morungexpress.com/move-over-cheapfakes-slopaganda-is-here-words-that-defined-2026",
+  "srcName": "Morung Express",
+  "id": "slopaganda",
+  "date": "2026-12-18",
+  "n": 1
+ },
+ {
+  "w": "mogging",
+  "pos": "verb (slang)",
+  "say": "MOG-ing",
+  "m": "clearly outshining someone, especially in looks, style or skill",
+  "ex": [
+   "He walked in wearing that suit and was mogging everyone.",
+   "Her project is mogging ours."
+  ],
+  "how": "The base verb is mog: \"He mogged me\". It is playful internet slang, so avoid it in exams, interviews and work emails.",
+  "tip": "Think of one person standing so tall that the others look small.",
+  "why": "Collins chose it as its 2026 Word of the Year.",
+  "src": "https://www.englishwithdev.com/2026/12/words-of-the-year-2026-new-dictionary-words.html",
+  "srcName": "English with Dev",
+  "id": "mogging",
+  "date": "2026-12-18",
+  "n": 3
+ },
+ {
+  "w": "maxxing",
+  "pos": "noun or suffix (slang)",
+  "say": "MAK-sing",
+  "m": "pushing one habit or goal as far as it can go",
+  "ex": [
+   "I'm sleepmaxxing this week: in bed by ten every night.",
+   "His studymaxxing paid off in the final exam."
+  ],
+  "how": "Join it to the thing you are improving: sleepmaxxing, gymmaxxing. It is informal. In formal writing, use \"maximising\" or \"optimising\".",
+  "tip": "It comes from maximising, with a second x added for fun.",
+  "why": "Dictionary.com chose it as its 2026 Word of the Year.",
+  "src": "https://www.englishwithdev.com/2026/12/words-of-the-year-2026-new-dictionary-words.html",
+  "srcName": "English with Dev",
+  "id": "maxxing",
+  "date": "2026-12-18",
+  "n": 4
+ },
+ {
+  "w": "vibe coding",
+  "pos": "noun",
+  "say": "VYB koh-ding",
+  "m": "making software by telling an AI in plain words what you want",
+  "ex": [
+   "He built the shop's website by vibe coding over a weekend.",
+   "Vibe coding is quick, but someone should still check the code."
+  ],
+  "how": "Use it as an activity: \"I tried vibe coding\". The verb is \"to vibe code\".",
+  "tip": "You describe the vibe, and the AI writes the code.",
+  "why": "Merriam-Webster added it to its dictionary in 2026.",
+  "src": "https://www.huffpost.com/entry/merriam-webster-2026-new-words_l_6ab180b4e4b085277b530647",
+  "srcName": "HuffPost",
+  "id": "vibe-coding",
+  "date": "2026-12-18",
+  "n": 5
+ },
+ {
+  "w": "parasocial",
+  "pos": "adjective",
+  "say": "pa-ruh-SOH-shul",
+  "m": "describing a one-sided bond with someone who does not know you, such as a celebrity",
+  "ex": [
+   "Fans can form parasocial relationships with streamers.",
+   "Crying over a singer's breakup is a bit parasocial."
+  ],
+  "how": "It usually comes before relationship, bond or attachment. It is fine in formal writing.",
+  "tip": "Para can mean beside: you stand beside their life but are not in it.",
+  "why": "Merriam-Webster added it to its dictionary in 2026.",
+  "src": "https://www.huffpost.com/entry/merriam-webster-2026-new-words_l_6ab180b4e4b085277b530647",
+  "srcName": "HuffPost",
+  "id": "parasocial",
+  "date": "2026-12-18",
+  "n": 6
+ },
+ {
+  "w": "crashout",
+  "pos": "noun (slang)",
+  "say": "KRASH-owt",
+  "m": "a sudden, dramatic loss of emotional control",
+  "ex": [
+   "He had a total crashout after losing the game.",
+   "One more delay and I'm going to crash out."
+  ],
+  "how": "One word as a noun (a crashout), two words as a verb (to crash out). In British English, \"crash out\" can also mean to fall asleep quickly.",
+  "tip": "Picture someone's calm crashing like a computer.",
+  "why": "It is among Merriam-Webster's newest dictionary entries.",
+  "src": "https://essaypro.com/blog/new-dictionary-words",
+  "srcName": "EssayPro",
+  "id": "crashout",
+  "date": "2026-12-18",
+  "n": 7
+ },
+ {
+  "w": "doomerism",
+  "pos": "noun",
+  "say": "DOO-muh-riz-um",
+  "m": "the belief that big threats, such as climate change or AI, cannot be stopped",
+  "ex": [
+   "Scientists warn that climate doomerism stops people from acting.",
+   "His posts are full of AI doomerism."
+  ],
+  "how": "It is uncountable. A person who thinks this way is a doomer.",
+  "tip": "Doom (a terrible fate) + -ism (a belief or attitude).",
+  "why": "It was on Oxford's 2026 Word of the Year shortlist.",
+  "src": "https://www.thewordfinder.com/blog/word-of-the-year/",
+  "srcName": "The Word Finder",
+  "id": "doomerism",
+  "date": "2026-12-18",
+  "n": 8
+ },
+ {
+  "w": "microdrama",
+  "pos": "noun",
+  "say": "MY-kroh-drah-muh",
+  "m": "a very short, fast-moving drama made to watch on a phone",
+  "ex": [
+   "I watched a whole microdrama on the bus.",
+   "Microdramas often end each episode on a cliffhanger."
+  ],
+  "how": "It is countable: one microdrama, many microdramas.",
+  "tip": "Micro means very small, so it is a tiny drama.",
+  "why": "It was on Oxford's 2026 Word of the Year shortlist.",
+  "src": "https://www.englishwithdev.com/2026/12/words-of-the-year-2026-new-dictionary-words.html",
+  "srcName": "English with Dev",
+  "id": "microdrama",
+  "date": "2026-12-18",
+  "n": 9
+ },
+ {
+  "w": "ghost job",
+  "pos": "noun",
+  "say": "GOHST job",
+  "m": "a job advert for a post the company does not really plan to fill",
+  "ex": [
+   "That listing has been up for a year, so it may be a ghost job.",
+   "She wasted weeks applying for ghost jobs."
+  ],
+  "how": "It is countable: a ghost job, ghost jobs. It is informal but understood at work.",
+  "tip": "Like a ghost, it looks as if it is there, but nothing is behind it.",
+  "why": "It was on Collins's 2026 Word of the Year shortlist.",
+  "src": "https://www.englishwithdev.com/2026/12/words-of-the-year-2026-new-dictionary-words.html",
+  "srcName": "English with Dev",
+  "id": "ghost-job",
+  "date": "2026-12-18",
+  "n": 10
+ },
+ {
+  "w": "glow-up",
+  "pos": "noun",
+  "say": "GLOH-up",
+  "m": "a big change for the better, often in looks or confidence",
+  "ex": [
+   "Her room had a total glow-up with new paint.",
+   "He left school shy and came back with a real glow-up."
+  ],
+  "how": "The noun has a hyphen: \"a glow-up\". The verb has none: \"She really glowed up\". It is informal.",
+  "tip": "Think of a light getting brighter: you glow, and you go up.",
+  "why": "Merriam-Webster added it to its dictionary in September 2026.",
+  "src": "https://www.englishlesson.com/new-english-words-in-2026-meanings-easy-examples/",
+  "srcName": "EnglishLesson.com",
+  "id": "glow-up",
+  "date": "2026-12-18",
+  "n": 11
+ },
+ {
+  "w": "doomscrolling",
+  "pos": "noun",
+  "say": "DOOM-skroh-ling",
+  "m": "reading bad news on your phone for a long time and not being able to stop",
+  "ex": [
+   "Doomscrolling before bed ruins my sleep.",
+   "Put the phone down and stop doomscrolling."
+  ],
+  "how": "It is uncountable. The verb is \"to doomscroll\": \"I doomscrolled until midnight\".",
+  "tip": "Doom (a terrible future) + scrolling (moving down a screen).",
+  "why": "The Oxford English Dictionary added it in March 2026.",
+  "src": "https://www.englishlesson.com/new-english-words-in-2026-meanings-easy-examples/",
+  "srcName": "EnglishLesson.com",
+  "id": "doomscrolling",
+  "date": "2026-12-18",
+  "n": 12
+ },
+ {
+  "w": "touch grass",
+  "pos": "phrase (slang)",
+  "say": "tuch GRASS",
+  "m": "to go outside and take a break from the internet",
+  "ex": [
+   "You've been online all day. Go touch grass.",
+   "I deleted the app and finally touched grass this weekend."
+  ],
+  "how": "Friends say it as a joke. Said to a stranger, it can sound rude.",
+  "tip": "You can't touch real grass while you are looking at a screen.",
+  "why": "The Oxford English Dictionary added it in March 2026.",
+  "src": "https://www.englishlesson.com/new-english-words-in-2026-meanings-easy-examples/",
+  "srcName": "EnglishLesson.com",
+  "id": "touch-grass",
+  "date": "2026-12-18",
+  "n": 13
+ },
+ {
+  "w": "humblebrag",
+  "pos": "noun or verb",
+  "say": "HUM-bul-brag",
+  "m": "a boast that pretends to be a complaint or to be modest",
+  "ex": [
+   "\"I'm so tired of winning awards\" is a classic humblebrag.",
+   "He humblebragged about his new car all evening."
+  ],
+  "how": "It is countable: a humblebrag. It is informal and a little critical.",
+  "tip": "Humble (not proud) + brag (to boast): two opposites in one word.",
+  "why": "The Oxford English Dictionary added it in June 2026.",
+  "src": "https://www.englishlesson.com/new-english-words-in-2026-meanings-easy-examples/",
+  "srcName": "EnglishLesson.com",
+  "id": "humblebrag",
+  "date": "2026-12-18",
+  "n": 14
+ },
+ {
+  "w": "side quest",
+  "pos": "noun",
+  "say": "SYD kwest",
+  "m": "a small, fun task you do besides your main goal",
+  "ex": [
+   "We went out for milk and ended up on a side quest to find ice cream.",
+   "Learning the guitar is my side quest this year."
+  ],
+  "how": "It is countable: a side quest, side quests. It is informal.",
+  "tip": "It comes from video games, where extra missions sit beside the main story.",
+  "why": "Dictionary.com added it in March 2026.",
+  "src": "https://www.englishlesson.com/new-english-words-in-2026-meanings-easy-examples/",
+  "srcName": "EnglishLesson.com",
+  "id": "side-quest",
+  "date": "2026-12-18",
+  "n": 15
+ },
+ {
+  "w": "Sunday scaries",
+  "pos": "noun",
+  "say": "SUN-day SKAIR-eez",
+  "m": "the worried feeling on Sunday about the week ahead",
+  "ex": [
+   "I get the Sunday scaries every time I open my work email.",
+   "A walk in the evening helps with the Sunday scaries."
+  ],
+  "how": "It is plural and usually follows \"the\": \"the Sunday scaries\". It is informal.",
+  "tip": "Scary things come on Monday, but the fear comes on Sunday.",
+  "why": "Merriam-Webster added it to its dictionary in September 2026.",
+  "src": "https://www.cp24.com/news/world/2026/09/19/merriam-webster-adds-1400-words-from-glow-up-to-trash-panda/",
+  "srcName": "CP24",
+  "id": "sunday-scaries",
+  "date": "2026-12-18",
+  "n": 16
+ },
+ {
+  "w": "uncanny valley",
+  "pos": "noun",
+  "say": "un-KAN-ee VAL-ee",
+  "m": "the uneasy feeling you get when something artificial looks almost human",
+  "ex": [
+   "The robot's smile falls into the uncanny valley.",
+   "Good animation avoids the uncanny valley."
+  ],
+  "how": "Say \"the uncanny valley\" or \"in the uncanny valley\". It is fine in formal writing.",
+  "tip": "Uncanny means strange. On a graph, our comfort drops like a valley just before something looks fully human.",
+  "why": "Merriam-Webster added it to its dictionary in September 2026.",
+  "src": "https://www.huffpost.com/entry/merriam-webster-2026-new-words_l_6ab180b4e4b085277b530647",
+  "srcName": "HuffPost",
+  "id": "uncanny-valley",
+  "date": "2026-12-18",
+  "n": 17
+ },
+ {
+  "w": "goated",
+  "pos": "adjective (slang)",
+  "say": "GOH-tid",
+  "m": "the best ever, or extremely good",
+  "ex": [
+   "That last-ball six was goated.",
+   "My mother's biryani is goated."
+  ],
+  "how": "It is very informal. Use it with friends, not in essays or at work.",
+  "tip": "GOAT is short for Greatest Of All Time.",
+  "why": "Dictionary.com added it in September 2026.",
+  "src": "https://www.englishlesson.com/new-english-words-in-2026-meanings-easy-examples/",
+  "srcName": "EnglishLesson.com",
+  "id": "goated",
+  "date": "2026-12-18",
+  "n": 18
+ },
+ {
+  "w": "tool sprawl",
+  "pos": "noun",
+  "say": "TOOL sprawl",
+  "m": "when a company uses so many apps that work becomes harder to manage",
+  "ex": [
+   "We have five chat apps. That's tool sprawl.",
+   "The new manager wants to cut tool sprawl."
+  ],
+  "how": "It is usually uncountable and suits meetings and business writing.",
+  "tip": "Sprawl means to spread in a messy way, like a city that keeps growing.",
+  "why": "Cambridge Dictionary's blog featured it as a new word in May 2026.",
+  "src": "https://dictionaryblog.cambridge.org/tag/new-words-2/page/2/",
+  "srcName": "Cambridge Dictionary blog",
+  "id": "tool-sprawl",
+  "date": "2026-12-18",
+  "n": 20
+ },
+ {
+  "w": "carspreading",
+  "pos": "noun",
+  "say": "KAR-spred-ing",
+  "m": "the trend of cars getting longer, wider and heavier",
+  "ex": [
+   "Carspreading makes it hard to park in our old street.",
+   "The city wants higher parking fees to slow carspreading."
+  ],
+  "how": "It is uncountable. You will see it mostly in news about cities and transport.",
+  "tip": "Car + spreading: each new model takes up more space.",
+  "why": "It was on Collins's 2026 Word of the Year shortlist.",
+  "src": "https://relevantmagazine.com/current/buzzworthy/mogging-is-collins-dictionarys-2026-word-of-the-year/",
+  "srcName": "RELEVANT",
+  "id": "carspreading",
+  "date": "2026-12-18",
+  "n": 21
+ },
+ {
+  "w": "engagement bait",
+  "pos": "noun",
+  "say": "en-GAYJ-ment bayt",
+  "m": "a post made mainly to get likes, comments and shares",
+  "ex": [
+   "\"Comment YES if you love your mum\" is engagement bait.",
+   "I stopped following that page because it is all engagement bait."
+  ],
+  "how": "It is uncountable: \"a piece of engagement bait\". It is a criticism.",
+  "tip": "Bait is food on a hook to catch fish. Here, you are the fish.",
+  "why": "Guides to new dictionary words for 2026 list it among the terms from online life.",
+  "src": "https://essaypro.com/blog/new-dictionary-words",
+  "srcName": "EssayPro",
+  "id": "engagement-bait",
+  "date": "2026-12-18",
+  "n": 22
+ },
+ {
+  "w": "nappuccino",
+  "pos": "noun",
+  "say": "nap-uh-CHEE-noh",
+  "m": "a coffee you drink just before a short nap, so you wake up fresh",
+  "ex": [
+   "I had a nappuccino at lunch and felt great all afternoon.",
+   "A nappuccino before the long drive kept him alert."
+  ],
+  "how": "It is countable: a nappuccino, two nappuccinos. It is informal and playful.",
+  "tip": "Nap + cappuccino. The coffee starts working just as you wake up.",
+  "why": "Cambridge Dictionary's blog presented it as a new word in August 2026.",
+  "src": "https://dictionaryblog.cambridge.org/2026/08/31/the-word-watcher-food-and-drink/",
+  "srcName": "Cambridge Dictionary blog",
+  "date": "2026-12-18",
+  "n": 23,
+  "id": "nappuccino"
+ },
+ {
+  "w": "scroll fatigue",
+  "pos": "noun",
+  "say": "SKROHL fuh-teeg",
+  "m": "tiredness in your mind from looking at too many posts online",
+  "ex": [
+   "After two hours of short videos, I had real scroll fatigue.",
+   "She deleted three apps because of scroll fatigue."
+  ],
+  "how": "It is uncountable: \"I have scroll fatigue\". It works in conversation and in articles.",
+  "tip": "Fatigue means great tiredness. Your thumb moves, but your mind gets tired.",
+  "why": "Cambridge Dictionary's blog presented it as a new word in June 2026.",
+  "src": "https://dictionaryblog.cambridge.org/2026/06/29/new-words-29-june-2026/",
+  "srcName": "Cambridge Dictionary blog",
+  "date": "2026-12-18",
+  "n": 24,
+  "id": "scroll-fatigue"
+ },
+ {
+  "w": "loud working",
+  "pos": "noun",
+  "say": "LOWD wur-king",
+  "m": "making sure everyone notices how hard you work",
+  "ex": [
+   "Posting every finished task in the team chat is loud working.",
+   "Her manager likes results more than loud working."
+  ],
+  "how": "It is uncountable and informal. It can sound critical, so be careful at work.",
+  "tip": "Think of someone announcing every task through a loudspeaker.",
+  "why": "Cambridge Dictionary's blog presented it as a new word in November 2026.",
+  "src": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+  "srcName": "Cambridge Dictionary blog",
+  "date": "2026-12-18",
+  "n": 25,
+  "id": "loud-working"
+ },
+ {
+  "w": "reverse budgeting",
+  "pos": "noun",
+  "say": "ri-VURS BUJ-it-ing",
+  "m": "saving money first, then spending only what is left",
+  "ex": [
+   "With reverse budgeting, I save on payday and live on the rest.",
+   "Reverse budgeting helped them buy a scooter in a year."
+  ],
+  "how": "It is uncountable. It is fine in both casual and formal English.",
+  "tip": "Most people spend, then save. Reverse means the other way round.",
+  "why": "Cambridge Dictionary's blog presented it as a new word in September 2026.",
+  "src": "https://dictionaryblog.cambridge.org/2026/09/14/the-word-watcher-reverse/",
+  "srcName": "Cambridge Dictionary blog",
+  "date": "2026-12-18",
+  "n": 26,
+  "id": "reverse-budgeting"
+ },
+ {
+  "w": "job-dropping",
+  "pos": "noun",
+  "say": "JOB-drop-ing",
+  "m": "saying no to better-paid work to protect your health and free time",
+  "ex": [
+   "Job-dropping gave him less money but more time with his children.",
+   "More young workers are talking about job-dropping."
+  ],
+  "how": "It is uncountable and informal. Do not confuse it with losing a job: it is a choice.",
+  "tip": "Picture someone putting down a heavy bag to walk more easily.",
+  "why": "Cambridge Dictionary's blog presented it as a new word in November 2026.",
+  "src": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+  "srcName": "Cambridge Dictionary blog",
+  "date": "2026-12-18",
+  "n": 27,
+  "id": "job-dropping"
+ },
+ {
+  "w": "weather whiplash",
+  "pos": "noun",
+  "say": "WETH-er WIP-lash",
+  "m": "a sudden jump between very different conditions, such as from hot to cold",
+  "ex": [
+   "From heatwave to floods in a week: that is weather whiplash.",
+   "Farmers are struggling with weather whiplash this year."
+  ],
+  "how": "It is usually uncountable. You will see it in news and science articles.",
+  "tip": "Whiplash is a neck injury from a sudden jerk. Here, the climate does the jerking.",
+  "why": "Cambridge Dictionary's blog presented it as a new word in July 2026.",
+  "src": "https://dictionaryblog.cambridge.org/2026/07/06/new-words-6-july-2026/",
+  "srcName": "Cambridge Dictionary blog",
+  "date": "2026-12-18",
+  "n": 28,
+  "id": "weather-whiplash"
+ },
+ {
+  "w": "dead internet theory",
+  "pos": "noun",
+  "say": "DED IN-ter-net THEER-ee",
+  "m": "the idea that bots, not people, now make much of what we see online",
+  "ex": [
+   "Those strange comments made me believe the dead internet theory.",
+   "The dead internet theory is popular, but nobody has proved it."
+  ],
+  "how": "It usually follows \"the\". It is a theory, so do not present it as a fact.",
+  "tip": "\"Dead\" because living people are missing from it.",
+  "why": "Cambridge Dictionary's blog presented it as a new word in July 2026.",
+  "src": "https://dictionaryblog.cambridge.org/2026/07/27/new-words-27-july-2026/",
+  "srcName": "Cambridge Dictionary blog",
+  "date": "2026-12-18",
+  "n": 29,
+  "id": "dead-internet-theory"
+ }
+]
