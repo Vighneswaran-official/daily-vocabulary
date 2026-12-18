@@ -30,10 +30,11 @@ button:active:not(:disabled){transform:scale(.97)}button{transition:transform .1
 .ask{font-size:clamp(34px,8vw,64px);overflow-wrap:anywhere;margin:6px 0 20px}.opts{display:grid;gap:10px}.opts button{text-align:left;border-radius:16px;padding:12px 18px;font:400 17px/1.35 Figtree,sans-serif;background:#fff;color:var(--on);border-color:var(--on);opacity:1!important}
 .opts .right{background:var(--on);color:#fff}.opts .wrong{text-decoration:line-through;opacity:.6!important}
 </style>
+<section id="auth" hidden><div class="stage"><p style="margin-top:auto">Welcome</p><h1 class="word m" style="margin:6px 0 12px;padding:0">Daily vocabulary</h1><p class="def">Sign in or create an account with Google to save your words, custom list and progress across devices.</p><div style="margin:28px 0 auto;display:grid;gap:12px;max-width:340px;width:100%"><button id="auBtn" class="fill"><span class="row" style="justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.8 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.5a4.7 4.7 0 0 1-2 3.1v2.6h3.2c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#fff" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.2-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.9v2.7A10 10 0 0 0 12 22z"/><path fill="#fff" d="M6.2 13.7A6 6 0 0 1 5.9 12c0-.6.1-1.2.3-1.7V7.6H2.9A10 10 0 0 0 2 12c0 1.6.4 3.1.9 4.4l3.3-2.7z"/><path fill="#fff" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8C17 3.1 14.7 2 12 2a10 10 0 0 0-9.1 5.6l3.3 2.7C7 7.8 9.3 6 12 6z"/></svg><span>Continue with Google</span></span></button><p id="auMsg" class="sub" style="color:var(--on);opacity:.8" aria-live="polite"></p></div></div></section>
 <section id="test" hidden><div><div class="row" style="justify-content:space-between"><b id="tn"></b></div><div class="bar"><i id="tb"></i></div><p id="ti" style="font-size:20px;margin-bottom:28px">Answer 8 quick questions and we will choose the right words for you.</p><p>What does this mean?</p><h2 class="ask" id="tw"></h2><div class="opts" id="to"></div></div></section>
 <section id="res" hidden><div class="stage"><p style="margin-top:auto">All done</p><h2 class="word" id="rl" style="margin:0 0 10px;padding:0;font-size:clamp(44px,12vw,84px);letter-spacing:-.02em"></h2><p class="def" id="rt"></p><p class="more" id="rm"></p><div style="margin:28px 0 auto"><button class="fill" id="rg">Start learning</button></div></div></section>
 <style>
-#res{min-height:100%;display:grid;background:var(--lv)}#res .stage{border-radius:0}
+#auth,#res{min-height:100%;display:grid;background:var(--lv)}#auth{background:var(--c0)}#auth .stage,#res .stage{border-radius:0}
 #app{display:flex;flex-direction:column}
 #nav{order:3;position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);display:flex;padding:6px 8px}
 #nav strong{display:none}#nav button{flex:1;border:0;padding:6px 2px;font-size:16px;border-radius:14px}#nav [aria-current=page]{background:var(--lv);color:var(--on)}
@@ -92,9 +93,18 @@ const TREND_URL=location.hostname.endsWith('.github.io')?`https://raw.githubuser
 let W=[],by=new Map,P={lv:null,goal:5,days:{},log:[]},S={},tab='home',cur=null,note='',T=null,R=null,hist=[];
 // Anything saved before "since" is ignored: that is how a fresh start works.
 const RESET='2026-12-18T09:37:57.000Z',NEW=()=>({lv:null,goal:5,days:{},log:[]}),since=()=>P.since>RESET?P.since:RESET;
-try{localStorage.removeItem('vocab-seen');const o=JSON.parse(localStorage.getItem('vocab-app'));if(o&&o.P&&o.P.at>RESET){P={...P,...o.P};for(const i in o.S)if(o.S[i].at>since())S[i]=o.S[i]}}catch{}
 const ready=()=>P.v===2&&P.lv!=null;
-const local=()=>{try{localStorage.setItem('vocab-app',JSON.stringify({P,S}))}catch{}};
+const GOOGLE_CLIENT_ID='40547750442-u2itmlrjiqtm3kapdgm3i8seh68t0reh.apps.googleusercontent.com',G_SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email';
+const gcid=()=>GOOGLE_CLIENT_ID||localStorage.getItem('vocab-gcid')||'';
+let gToken='',gExp=0,GUser=null,gStatus='',gBusy=false,syncTm=null;
+try{GUser=JSON.parse(localStorage.getItem('vocab-guser')||'null');if(!GUser?.email)GUser=null}catch{GUser=null}
+const storeKey=()=>GUser?.email?'vocab-app:'+GUser.email.toLowerCase():'';
+function loadLocal(){P=NEW();S={};hooks={};cur=null;T=null;R=null;G=null;X=null;Z=null;const k=storeKey();if(!k){syncCustom();return}
+ try{localStorage.removeItem('vocab-seen');let raw=localStorage.getItem(k);
+  if(!raw){const leg=localStorage.getItem('vocab-app');if(leg){localStorage.setItem(k,leg);localStorage.removeItem('vocab-app');raw=leg}}
+  const o=JSON.parse(raw);if(o&&o.P&&o.P.at>RESET){P={...P,...o.P};for(const i in o.S)if(o.S[i].at>since())S[i]=o.S[i]}}catch{}
+ syncCustom()}
+const local=()=>{const k=storeKey();if(!k)return;try{localStorage.setItem(k,JSON.stringify({P,S}))}catch{}};
 function saveP(){P.at=new Date().toISOString();local();queueSync()}
 function put(i,s){const n=hook(i);S[i]={s,d:s===KNEW?99999:day()+GAP[s],at:new Date().toISOString(),...(n?{n}:{})};local();queueSync()}
 const index=()=>{by=new Map(W.map(x=>[x.id,x]))};
@@ -103,10 +113,6 @@ const syncCustom=()=>{const base=W.filter(x=>!x.u),h=new Set(base.map(x=>x.id));
   return{id,w:String(c.w),p:String(c.p||''),l:P.lv??2,m:String(c.m),ex:c.ex?[String(c.ex)]:[],tip:c.tip?String(c.tip):'',z:0,u:1,at:String(c.at||'')}});
  W=[...u,...base];index()};
 // Google Sign-In + Drive appDataFolder backup (100% client-side, free).
-const GOOGLE_CLIENT_ID='40547750442-u2itmlrjiqtm3kapdgm3i8seh68t0reh.apps.googleusercontent.com',G_SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email';
-const gcid=()=>GOOGLE_CLIENT_ID||localStorage.getItem('vocab-gcid')||'';
-let gToken='',gExp=0,GUser=null,gStatus='',gBusy=false,syncTm=null;
-try{GUser=JSON.parse(localStorage.getItem('vocab-guser')||'null')}catch{}
 const queueSync=()=>{if(!GUser||!gToken||Date.now()>=gExp)return;clearTimeout(syncTm);syncTm=setTimeout(()=>syncDrive(false),1800)};
 async function driveReq(url,opts={}){const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+gToken,...(opts.headers||{})}});if(!r.ok)throw new Error(r.status);return r}
 function mergeBackup(rem){if(!rem||!rem.P)return;const rs=rem.P.since||RESET,ls=since();
@@ -117,7 +123,7 @@ function mergeBackup(rem){if(!rem||!rem.P)return;const rs=rem.P.since||RESET,ls=
   const pickR=Object.keys(rS).length>Object.keys(S).length||(rP.at||'')>(P.at||'');
   P={...(pickR?rP:P),days,trSeen,custom:[...cm.values()],at:new Date().toISOString()};
   for(const i in rS)if((rS[i].at||'')>ls&&(!S[i]||(rS[i].at||'')>(S[i].at||'')))S[i]=rS[i]}
- local();syncCustom();if(!T&&$('res').hidden)draw()}
+ local();syncCustom();if(GUser&&!T&&$('res').hidden)draw()}
 async function syncDrive(ui){if(!gToken||Date.now()>=gExp||gBusy)return;gBusy=true;if(ui){gStatus='Syncing...';draw()}
  try{const q=encodeURIComponent("name='vocab-app-backup.json' and trashed=false");
   const list=await driveReq(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id)&pageSize=1`).then(r=>r.json());
@@ -130,15 +136,18 @@ async function syncDrive(ui){if(!gToken||Date.now()>=gExp||gBusy)return;gBusy=tr
    await driveReq('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body})}
   gStatus='Synced at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
  catch{gStatus='Sync failed. Check connection and try again.'}
- gBusy=false;if(ui||tab==='you')draw()}
+ gBusy=false;if(ui||tab==='you'||!GUser)draw()}
 function connectGoogle(prompt='consent'){const id=gcid();if(!id){gStatus='Add a Google OAuth Client ID first.';draw();return}
  if(!window.google?.accounts?.oauth2){gStatus='Google Sign-In is unavailable offline.';draw();return}
  const tc=google.accounts.oauth2.initTokenClient({client_id:id,scope:G_SCOPE,callback:async resp=>{
   if(resp.error||!resp.access_token){gStatus='Google sign-in was cancelled.';draw();return}
   gToken=resp.access_token;gExp=Date.now()+((+resp.expires_in||3600)-60)*1000;
+  gBusy=true;gStatus='Loading your account...';draw();
   try{const u=await driveReq('https://www.googleapis.com/oauth2/v3/userinfo').then(r=>r.json());
-   GUser={name:u.name||'',email:u.email||''};localStorage.setItem('vocab-guser',JSON.stringify(GUser))}catch{}
-  await syncDrive(true)}});
+   if(!u.email)throw 0;
+   GUser={name:u.name||'',email:u.email};localStorage.setItem('vocab-guser',JSON.stringify(GUser));loadLocal()}
+  catch{gToken='';gExp=0;GUser=null;gBusy=false;gStatus='Could not read your Google profile. Please try again.';draw();return}
+  gBusy=false;await syncDrive(true)}});
  tc.requestAccessToken({prompt})}
 // Today's learned words, for going through them again. This never uses up the daily limit.
 let G=null,shown='',claim=false,hooks={},X=null,Y=null,Z=null,showOld=false;const trLim=()=>Math.max(1,Math.min(20,P.trLim||2)),todays=()=>{const t=P.td&&P.td.d===day()?P.td.ids:[],start=new Date(new Date().setHours(0,0,0,0)).toISOString();
@@ -201,8 +210,8 @@ function you(){const a=mine(),my=(P.custom||[]).slice().reverse(),id=gcid();$('m
    <div class="row"><input id="ce" maxlength="200" placeholder="Example sentence (optional)" aria-label="Example sentence"><input id="ct" maxlength="120" placeholder="Memory trick (optional)" aria-label="Memory trick"></div>
    <div><button class="fill">Add word</button></div></form>
   ${my.length?`<div class="chips">${my.map(c=>`<span class="cw"><button data-w="${esc(c.id)}">${esc(c.w)}</button><button class="dx" data-del="${esc(c.id)}" aria-label="Remove ${esc(c.w)}">&times;</button></span>`).join('')}</div>`:''}</div>
- <div class="panel"><div class="set"><div><b>Google account backup</b><p class="sub">${GUser?`Connected as ${esc(GUser.name||GUser.email||'Google user')}${gStatus?' · '+esc(gStatus):''}`:'Sync your learned words, streak and My words privately with your Google Drive.'}</p></div>
-  <div class="row">${GUser?`<button id="gsync" class="fill"${gBusy?' disabled':''}>Sync now</button><button id="gout">Disconnect</button>`:`<button id="gin" class="fill">Connect Google account</button>`}</div></div>
+ <div class="panel"><div class="set"><div><b>Google account backup</b><p class="sub">${GUser?`Signed in as ${esc(GUser.name||GUser.email||'Google user')}${gStatus?' · '+esc(gStatus):''}`:'Sync your learned words, streak and My words privately with your Google Drive.'}</p></div>
+  <div class="row">${GUser?`<button id="gsync" class="fill"${gBusy?' disabled':''}>Sync now</button><button id="gout">Sign out</button>`:`<button id="gin" class="fill">Connect Google account</button>`}</div></div>
   ${!GUser&&!GOOGLE_CLIENT_ID?`<details id="gd"${id?'':' open'} style="margin-top:12px"><summary>${id?'Change Google Client ID':'Set up free Google backup (one-time)'}</summary><p class="sub" style="margin-top:8px">Enable the <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API</a>, create a free Web OAuth Client ID in <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console</a>, and add <code>${esc(location.origin)}</code> under Authorized JavaScript origins.</p><form id="gcfg" class="mf"><div class="row"><input id="gcid" value="${esc(id)}" placeholder="Paste Google OAuth Client ID (…apps.googleusercontent.com)" aria-label="Google OAuth Client ID"><button class="fill">${id?'Save ID':'Save & Connect'}</button></div></form></details>`:''}
   ${!GUser&&gStatus?`<p class="sub" style="margin-top:10px">${esc(gStatus)}</p>`:''}</div>
  <div class="panel"><div class="set"><div><b>New words a day</b><p class="sub">Learning stops here until tomorrow. Choose any number up to 100.</p></div><div class="row"><div class="seg">${[5,10,20,30].map(g=>`<button data-g="${g}" aria-pressed="${g===P.goal}">${g}</button>`).join('')}</div><input id="gn" type="number" inputmode="numeric" min="1" max="100" value="${P.goal}" aria-label="Any number of new words a day"></div></div>
@@ -217,12 +226,12 @@ function you(){const a=mine(),my=(P.custom||[]).slice().reverse(),id=gcid();$('m
   S[cid]={s:1,d:day()+GAP[1],at:now};const td=todays();if(!td.includes(cid))P.td={d:day(),ids:[...td,cid]};saveP();draw()};
  if($('gin'))$('gin').onclick=()=>{if(!gcid()){gStatus='Paste your Google OAuth Client ID below first, then click Save & Connect.';draw();$('gd').open=true;$('gcid').focus();return}connectGoogle('consent')};
  if($('gsync'))$('gsync').onclick=()=>gToken&&Date.now()<gExp?syncDrive(true):connectGoogle('');
- if($('gout'))$('gout').onclick=()=>{if(gToken)try{google.accounts.oauth2.revoke(gToken)}catch{};gToken='';gExp=0;GUser=null;gStatus='';localStorage.removeItem('vocab-guser');draw()};
+ if($('gout'))$('gout').onclick=async()=>{if(gToken&&Date.now()<gExp)await syncDrive(false);if(gToken)try{google.accounts.oauth2.revoke(gToken)}catch{};gToken='';gExp=0;GUser=null;gStatus='';localStorage.removeItem('vocab-guser');loadLocal();history.replaceState(null,'','#home');tab='home';draw();scrollTo(0,0)};
  if($('gcfg'))$('gcfg').onsubmit=e=>{e.preventDefault();const v=$('gcid').value.trim();if(v){localStorage.setItem('vocab-gcid',v);gStatus='';connectGoogle('consent')}else{localStorage.removeItem('vocab-gcid');gStatus='';draw()}}}
 const TABS=['home','learn','trending','review','you','practice','natural'];
 function go(t){tab=t;R=null;G=null;X=null;Z=null;showOld=false;if(t==='learn'&&cur&&S[cur.id])cur=null;if(location.hash.slice(1)!==t)location.hash=t;draw();scrollTo(0,0)}
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==tab&&TABS.includes(h)&&!T&&$('res').hidden)go(h)});
-let seenDay=day();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day()!==seenDay){seenDay=day();if(ready()&&!T&&$('res').hidden){R=null;draw()}}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(GUser&&h!==tab&&TABS.includes(h)&&!T&&$('res').hidden)go(h)});
+let seenDay=day();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&day()!==seenDay){seenDay=day();if(GUser&&ready()&&!T&&$('res').hidden){R=null;draw()}}});
 const left7=()=>{const t=day(),w=(new Date().getDay()+6)%7;return['M','T','W','T','F','S','S'].map((n,i)=>{const d=t-w+i,on=P.days[d];return `<div>${n}<i class="${on?'on':''}${d===t?' now':''}" aria-label="${on?'done':d>t?'to come':'no words'}">${new Date(d*864e5).getUTCDate()}</i></div>`}).join('')};
 function home(){const n=todayN(),h=new Date().getHours(),rv=revised().length,t=toReview(),st=streak(),w=todays().length,st4=[['learn','Meet new words',n>=P.goal?`${n} learned today`:`${n} of ${P.goal}. Guess each one from its sentence`,n>=P.goal],['practice','Use them',said()?'Done. Tap to practise again':w?'Listen, build sentences and fill the gaps':'Opens after your first new word',said(),!w],
   ...(nat()!==null||nextNat()<NAT.length?[['natural','Sound natural',nat()!==null?esc(NAT[nat()][1]):'One thing native speakers really say',nat()!==null]]:[]),['review','Remember',rv>=REV?'Come back tomorrow for more':t?`${t} older word${t>1?'s':''} to bring back`:'No older words waiting today',rv>=REV||(!t&&mine().length>0&&n>=P.goal)]],cur4=st4.findIndex(x=>!x[3]&&!x[4]);lv(document.documentElement,P.lv);
@@ -277,9 +286,11 @@ function trending(){const{today,earlier,total,lim}=trendPool(),m=$('main'),cards
  const tk=$('tk');if(tk)tk.onclick=()=>{put(x.id,KNEW);if(cur===x)cur=null;saveP();Z=null;draw();scrollTo(0,0)};
  if(can)$('ta').onclick=()=>{const td=todays();put(x.id,1);tick();P.td={d:day(),ids:[...td,x.id]};if(cur===x)cur=null;saveP();draw();scrollTo(0,0)};else if(next)$('tn2').onclick=()=>{Z=next.id;draw();scrollTo(0,0)}}
 function finish(){cur=null;lv(document.documentElement,P.lv);const t=toReview();$('main').innerHTML=`<div class="stage fin"><div class="num">${todayN()}</div><h2 style="font-size:34px;margin-top:22px">Done for today</h2><p class="def">You have learned ${todayN()} new word${todayN()>1?'s':''}. The next ${P.goal>1?P.goal:'one'} open${P.goal>1?'':'s'} tomorrow.</p>${todays().length?`<button class="fill wide" data-t="practice">${said()?'Practise again':'Practise these words'}</button><button class="wide" id="ag">Learn these words again</button>`:''}<div class="two-b"><button data-t="you">Change daily limit</button><button data-t="home">Home</button></div></div>`;const b=$('ag');if(b)b.onclick=()=>{G={ids:todays(),i:0};draw();scrollTo(0,0)}}
-function draw(){$('wait').hidden=true;if(!ready()&&!T){startTest();return}$('test').hidden=!T;$('app').hidden=!ready()||!!T;if(T||!ready())return;lv(document.documentElement,P.lv);
+function draw(){$('wait').hidden=true;if(!GUser){$('auth').hidden=false;$('test').hidden=true;$('res').hidden=true;$('app').hidden=true;$('auBtn').disabled=gBusy;$('auMsg').textContent=gStatus;return}
+ $('auth').hidden=true;if(!ready()&&!T){startTest();return}$('test').hidden=!T;$('app').hidden=!ready()||!!T;if(T||!ready())return;lv(document.documentElement,P.lv);
  for(const b of $('nav').querySelectorAll('button'))b.dataset.t===(tab==='practice'||tab==='natural'?'home':tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
  const d=toReview();const bd=$('nav').querySelector('[data-t=review] i');bd.textContent=d;bd.hidden=!d;({home,learn,trending,review,you,practice,natural})[tab]()}
+$('auBtn').onclick=()=>connectGoogle('consent');
 $('dn').onclick=()=>$('dlg').close();$('dy').onclick=()=>{$('dlg').close();P={...NEW(),since:new Date().toISOString()};S={};cur=null;R=null;G=null;X=null;note='';saveP();history.replaceState(null,'','#home');tab='home';draw();scrollTo(0,0)};
 // Test: 8 questions from a hand-written bank [difficulty, part of speech, word, answer]. Each reply updates how likely each difficulty is.
 const TN=8,BANK=[[0,"n","kitchen","The room where you cook"],[0,"n","brother","A boy with the same parents as you"],[0,"n","morning","The first part of the day"],[0,"n","bread","Food made from flour and baked"],[0,"n","teacher","A person who helps students learn"],[0,"n","rain","Water that falls from the sky"],[0,"n","money","What you use to buy things"],[0,"v","sleep","To rest with your eyes closed"],[0,"v","eat","To put food in your mouth and swallow it"],[0,"v","buy","To get something by paying for it"],[0,"v","run","To move fast on your feet"],[0,"a","happy","Feeling good and smiling"],[0,"a","cold","Having a low temperature"],[0,"a","tired","Needing rest or sleep"],[0,"a","big","Large in size"],[1,"n","neighbour","A person who lives near you"],[1,"n","weather","How hot, cold, wet or dry it is outside"],[1,"n","accident","Something bad that happens by chance"],[1,"n","advice","What you say to help someone decide"],[1,"n","journey","A trip from one place to another"],[1,"v","borrow","To use something and give it back later"],[1,"v","forget","To not remember"],[1,"v","invite","To ask someone to come to an event"],[1,"v","repair","To fix something broken"],[1,"v","arrive","To reach a place"],[1,"a","dangerous","Able to hurt you"],[1,"a","empty","With nothing inside"],[1,"a","famous","Known by many people"],[1,"a","quiet","Making very little noise"],[2,"n","opportunity","A good chance to do something"],[2,"n","habit","Something you do often without thinking"],[2,"n","damage","Harm done to something"],[2,"n","reason","Why something happens"],[2,"v","improve","To get better"],[2,"v","avoid","To stay away from something"],[2,"v","complain","To say you are not happy about something"],[2,"v","encourage","To give someone hope or support"],[2,"v","disappear","To go where nobody can see you"],[2,"a","curious","Wanting to know more"],[2,"a","honest","Always telling the truth"],[2,"a","ordinary","Normal, not special"],[2,"a","nervous","Worried and a little afraid"],[3,"n","drawback","A disadvantage"],[3,"n","shortage","When there is not enough of something"],[3,"n","deadline","The latest time to finish something"],[3,"n","outcome","The final result"],[3,"v","hesitate","To stop for a moment before acting"],[3,"v","postpone","To move something to a later time"],[3,"v","emphasize","To show that something is important"],[3,"v","abandon","To leave and not come back"],[3,"v","exaggerate","To make something sound bigger than it is"],[3,"a","reluctant","Not wanting to do something"],[3,"a","reliable","Able to be trusted"],[3,"a","generous","Happy to give to others"],[3,"a","stubborn","Not willing to change your mind"],[4,"n","setback","A problem that slows progress"],[4,"n","dilemma","A hard choice between two things"],[4,"n","hazard","Something dangerous"],[4,"n","consensus","When everyone in a group agrees"],[4,"v","thrive","To grow or do very well"],[4,"v","scrutinize","To look at very carefully"],[4,"v","alleviate","To make pain or a problem less bad"],[4,"v","squander","To waste money or time"],[4,"v","hinder","To make progress difficult"],[4,"a","meticulous","Very careful about small details"],[4,"a","candid","Honest and direct"],[4,"a","plausible","Seeming likely to be true"],[4,"a","tedious","Long and boring"],[5,"n","paradox","Something that seems to contradict itself"],[5,"n","acumen","The ability to judge well and quickly"],[5,"n","solace","Comfort when you are sad"],[5,"n","facade","A false appearance"],[5,"v","placate","To make an angry person calm"],[5,"v","corroborate","To support with more evidence"],[5,"v","relinquish","To give up control of something"],[5,"v","exacerbate","To make a bad situation worse"],[5,"v","venerate","To respect deeply"],[5,"a","ephemeral","Lasting a very short time"],[5,"a","gregarious","Enjoying being with people"],[5,"a","ubiquitous","Found everywhere"],[5,"a","aloof","Distant and not friendly"]].map(([l,p,w,g])=>({l,p,w,g,id:slug(w)}));
@@ -295,7 +306,7 @@ function done(l){const own=a=>a.filter(x=>by.has(x.id)),asked=[...T.used],miss=o
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.t)go(d.t);else if(d.g){P.goal=+d.g;saveP();draw()}else if(d.tg){P.trLim=Math.max(1,Math.min(20,+d.tg));saveP();draw()}else if(d.del){P.custom=(P.custom||[]).filter(c=>c.id!==d.del);delete S[d.del];if(P.td)P.td.ids=P.td.ids.filter(i=>i!==d.del);syncCustom();saveP();draw()}else if(d.z){Z=d.z;draw();scrollTo(0,0)}else if(d.w){cur=by.get(d.w);G=null;tab='learn';location.hash='learn';draw();scrollTo(0,0)}});
 (async()=>{try{const r=await fetch('data/words.json');const ex=await fetch('data/extra.json').then(r=>r.json()).catch(()=>({}));W=(await r.json()).map(([w,p,l,m,e,ipa,z,m2])=>({id:slug(w),w,p,l,m,ex:e?[e]:[],ipa,z,m2,ph:p.startsWith('phras')})).map(x=>{const d=ex[x.id]||{};return{...x,c:d.c,s:d.s,a:d.a,f:d.f,parts:d.p,ex:x.ex[0]?[...x.ex,...(d.e?[d.e]:[])]:d.e?[d.e]:[]}}).map(x=>({...x,o:(x.z>TOP[x.l]?2*TOP[x.l]-x.z-1:x.z)-(x.ex[0]||x.ph?0:9)})).sort((a,b)=>b.o-a.o);for(let l=0;l<6;l++){const g=W.filter(x=>x.l===l&&!x.ph);g.forEach((x,i)=>{x.df=l+i/g.length})}}catch{document.body.innerHTML='<p style="padding:24px">The word list did not load. Check your connection and reload the page.</p>';return}
  const trend=docs=>{const t=docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.w&&x.m).sort((a,b)=>String(b.date).localeCompare(String(a.date))||a.n-b.n).map(x=>({id:x.id,w:String(x.w),p:String(x.pos||''),l:3,m:String(x.m),ex:[].concat(x.ex||[]).map(String),say:x.say,how:x.how,tip:x.tip,why:x.why,src:x.src,z:0,t:1,date:String(x.date||''),n:+x.n||0}));const base=W.filter(x=>!x.t),h=new Set(base.map(x=>x.id));W=[...t.filter(x=>!h.has(x.id)),...base];index()};
- syncCustom();const use=a=>trend(a.map(x=>({id:String(x.id),data:()=>x})));try{use(JSON.parse(localStorage.getItem('vocab-trend'))||[])}catch{}
+ loadLocal();const use=a=>trend(a.map(x=>({id:String(x.id),data:()=>x})));try{use(JSON.parse(localStorage.getItem('vocab-trend'))||[])}catch{}
  const loadTrend=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
  loadTrend(TREND_URL).catch(()=>TREND_URL==='data/trending.json'?Promise.reject():loadTrend('data/trending.json')).then(a=>{use(a);try{localStorage.setItem('vocab-trend',JSON.stringify(a))}catch{};if(!T&&$('res').hidden&&tab==='trending'&&Z===null)draw()}).catch(()=>{});
  const h=location.hash.slice(1);if(TABS.includes(h))tab=h;draw()})();
