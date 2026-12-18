@@ -10,7 +10,7 @@ A vocabulary app in plain HTML, CSS and JavaScript. There is no build step and t
 - `data/words.json`: 9,990 words. Each entry: [word, part of speech, difficulty 0-5, meaning, example, IPA, frequency (Zipf), second meaning]. `*word*` marks the word inside a text.
 - `data/extra.json`: by word id: c = natural word pairs, f = family, s = similar, a = opposite, p = word parts, e = second example.
 - `data/trending.json`, `scripts/update.py`, `scripts/posts.json`, `scripts/used_words.txt`, `scripts/blocked_words.txt`, `scripts/removed_words.txt`, `.github/workflows/weekly.yml`: the weekly trending words. See README.md.
-- `manifest.webmanifest`, `sw.js`, `assets/icon-*.png`: install on a phone and offline use. After changing the list of cached files, raise the version in `sw.js` (`vocab-8`).
+- `manifest.webmanifest`, `sw.js`, `assets/icon-*.png`: install on a phone and offline use. After changing the list of cached files, raise the version in `sw.js` (`vocab-9`).
 
 ## What the owner decided (do not undo)
 - New users go straight to an 8-question test. The test decides the words. Never show levels (A1, Beginner) or how many words the app has.

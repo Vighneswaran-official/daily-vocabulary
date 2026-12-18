@@ -103,7 +103,7 @@ const syncCustom=()=>{const base=W.filter(x=>!x.u),h=new Set(base.map(x=>x.id));
   return{id,w:String(c.w),p:String(c.p||''),l:P.lv??2,m:String(c.m),ex:c.ex?[String(c.ex)]:[],tip:c.tip?String(c.tip):'',z:0,u:1,at:String(c.at||'')}});
  W=[...u,...base];index()};
 // Google Sign-In + Drive appDataFolder backup (100% client-side, free).
-const GOOGLE_CLIENT_ID='',G_SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email';
+const GOOGLE_CLIENT_ID='40547750442-u2itmlrjiqtm3kapdgm3i8seh68t0reh.apps.googleusercontent.com',G_SCOPE='https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email';
 const gcid=()=>GOOGLE_CLIENT_ID||localStorage.getItem('vocab-gcid')||'';
 let gToken='',gExp=0,GUser=null,gStatus='',gBusy=false,syncTm=null;
 try{GUser=JSON.parse(localStorage.getItem('vocab-guser')||'null')}catch{}
